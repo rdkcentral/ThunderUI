@@ -28,17 +28,21 @@ module.exports = {
         path: path.resolve(__dirname, process.env.NODE_ENV === 'production' ? 'dist' : 'local',)
     },
     mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
-    devtool: process.env.NODE_ENV === 'production' ? '' : 'source-map',
+    target: ['web', 'es5'],
+    devtool: process.env.NODE_ENV === 'production' ? false : 'source-map',
     resolve: {
       mainFields: ['module', 'main', 'browser'],
     },
     plugins: [
-        new CopyPlugin([
-          { from: './src/index.html', to: './index.html' },
-          { from: './src/img/ml.svg', to: './img/ml.svg' },
-        ]),
+        new CopyPlugin({
+          patterns: [
+            // Preserve the copied template instead of minimizing it.
+            { from: './src/index.html', to: './index.html', info: { minimized: true } },
+            { from: './src/img/ml.svg', to: './img/ml.svg' },
+          ],
+        }),
         new Dotenv({
-          path: process.env.NODE_ENV === 'production' ? null : './.env.local',
+          path: process.env.NODE_ENV === 'production' ? false : './.env.local',
         }),
     ],
     module: {
