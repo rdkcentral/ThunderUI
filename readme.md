@@ -4,14 +4,14 @@ ThunderUI is the development and test UI that runs on top of Thunder. Thunder UI
 
 ## Prerequisites
 
-You need NodeJS + NPM ([https://nodejs.org](https://nodejs.org)) installed. If you do not know how to install NodeJS, you probably shouldn't be making changes here.
+You need Node.js 20.9.0 or newer and npm ([https://nodejs.org](https://nodejs.org)) installed to build Thunder UI. Node.js 22 or 24 LTS is recommended. Node.js is not required on the device serving the built UI.
 
 ## Setup
 
 To get started run:
 
 ```
-npm install
+npm ci
 ```
 
 ## Build

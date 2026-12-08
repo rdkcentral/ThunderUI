@@ -79,7 +79,7 @@ graph TD
 ### RDK-V Platform and Integration Requirements
 
 - **WPEFramework Version**: Requires a Thunder instance exposing the Controller plugin via HTTP (defaults to port 80, or whatever port Thunder is configured to use) and WebSocket notification channel at `/Service/Controller`.
-- **Build Dependencies**: Node.js (≥ 17 handled automatically with OpenSSL legacy provider), npm, Webpack 4, ThunderJS v1.2.4, `copy-webpack-plugin`, `css-loader`, `style-loader`, `dotenv-webpack`.
+- **Build Dependencies**: Node.js 20.9.0 or newer (22 or 24 LTS recommended), npm, Webpack 5, ThunderJS v1.2.4, `copy-webpack-plugin`, `css-loader`, `style-loader`, `dotenv-webpack`. The OpenSSL legacy provider is no longer needed.
 - **Plugin Dependencies**: Thunder Controller plugin must be active and accessible at boot. Individual feature views are rendered only if the corresponding Thunder plugin is present in the Controller's status response.
 - **Systemd Services**: ThunderUI is served by WPEFramework's internal HTTP server; the WPEFramework service must be running.
 - **Configuration Files**: `conf.js` (compiled into bundle) — sets `refresh_interval` (5000 ms), `cache_period` (500 ms), and `startPlugin` (Controller). At build time, an optional `.env.local` file supplies `HOST` for local development builds.

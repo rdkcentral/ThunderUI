@@ -20,7 +20,7 @@ cmake_minimum_required(VERSION 3.12)
 project(ThunderUI)
 
 option(AUDIT_AND_FIX "Automatic fix vulnerabilities where possible" OFF)
-option(USE_OPENSSL_LEGACY_PROVIDER "Use the openssl legacy provider for Node ≥ 17" OFF)
+option(USE_OPENSSL_LEGACY_PROVIDER "Use the OpenSSL legacy provider" OFF)
 
 set(NODE_BINARY_PATH "" CACHE PATH "Optional path to Node.js binary")
 set(NPM_BINARY_PATH "" CACHE PATH "Optional path to npm binary")
@@ -71,13 +71,11 @@ endfunction()
 detect_version(${NODE_EXECUTABLE} NODE)
 detect_version(${NPM_EXECUTABLE} NPM)
 
-set(NODE_OPTIONS_LIST "")
-
-# Automatically enable legacy provider if Node >= 17
-if(NODE_MAJOR GREATER_EQUAL 17)
-    set(USE_OPENSSL_LEGACY_PROVIDER ON)
-    message(STATUS "Using OpenSSL legacy provider because Node >= 17")
+if(NODE_MAJOR LESS 20 OR (NODE_MAJOR EQUAL 20 AND NODE_MINOR LESS 9))
+    message(FATAL_ERROR "ThunderUI requires Node.js 20.9.0 or newer (found ${NODE_VERSION})")
 endif()
+
+set(NODE_OPTIONS_LIST "")
 
 if(USE_OPENSSL_LEGACY_PROVIDER)
     list(APPEND NODE_OPTIONS_LIST "--openssl-legacy-provider")
