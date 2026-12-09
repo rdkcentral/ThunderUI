@@ -32,7 +32,7 @@ class MessageControl extends Plugin {
         this.selectedModule     = undefined;
         this.controls           = undefined;
 
-        this.socketUrl          = `ws://${api.host[0]}:${api.host[1]}/Service/MessageControl`;
+        this.socketUrl          = api.getURLStart('ws') + 'MessageControl';
         this.messagingSocket    = undefined;
     }
 
@@ -127,16 +127,16 @@ class MessageControl extends Plugin {
 
         this.retrieveModules().then( response => {
             self.modules = response;
-            self.modules.sort();
             var modulesSelectElement = document.getElementById('messagingModules');
 
             // clear out the select element
             modulesSelectElement.options.length = 0;
 
-            if (self.modules !== undefined) {
+            if (self.modules != null) {
+                self.modules.sort();
                 for (var i = 0; i < self.modules.length; i++) {
                     var newOptionElement = document.createElement('option');
-                    newOptionElement.innerHTML = self.modules[i];
+                    newOptionElement.textContent = self.modules[i];
 
                     if (self.modules[i] === self.selectedModule) {
                         newOptionElement.selected = true;
@@ -182,7 +182,7 @@ class MessageControl extends Plugin {
                 messagingDiv.appendChild(labelDiv);
 
                 var label =  document.createElement("label");
-                label.innerHTML = control.category;
+                label.textContent = control.category;
                 label.setAttribute("for", control.category);
                 labelDiv.appendChild(label);
 
@@ -214,16 +214,6 @@ class MessageControl extends Plugin {
         this.enableControl(control.type, control.module, control.category, control.enabled);
     }
 
-    escapeHtml(unsafe)
-    {
-        return unsafe
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#039;");
-    }
-
     _socketMessage(data)
     {
         const msg = JSON.parse(data.data);
@@ -231,15 +221,15 @@ class MessageControl extends Plugin {
         const tr = document.createElement('tr');
 
         const time = document.createElement('td');
-        time.innerHTML = `${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`;
+        time.textContent = `${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`;
         tr.appendChild(time);
 
         const module = document.createElement('td');
-        module.innerHTML = msg.module;
+        module.textContent = msg.module;
         tr.appendChild(module);
 
         const category = document.createElement('td');
-        category.innerHTML = msg.category;
+        category.textContent = msg.category;
         tr.appendChild(category);
 
         var Convert = require('ansi-to-html');
@@ -250,17 +240,16 @@ class MessageControl extends Plugin {
 
         const file = document.createElement('td');
         if (msg.classname !== undefined && msg.filename !== undefined && msg.linenumber !== undefined) {
-            const properClassName = this.escapeHtml(msg.classname);
-            file.innerHTML = `${msg.filename}:${msg.linenumber}::${properClassName}`;
+            file.textContent = `${msg.filename}:${msg.linenumber}::${msg.classname}`;
         }
         else if (msg.processid !== undefined && msg.processname !== undefined && msg.filename !== undefined && msg.linenumber !== undefined) {
-            file.innerHTML = `[${msg.processid}]${msg.processname}::${msg.filename}:${msg.linenumber}`;
+            file.textContent = `[${msg.processid}]${msg.processname}::${msg.filename}:${msg.linenumber}`;
         }
         else if (msg.callsign !== undefined) {
-            file.innerHTML = `${msg.callsign}`;
+            file.textContent = `${msg.callsign}`;
         }
         else {
-            file.innerHTML = '';
+            file.textContent = '';
         }
         tr.appendChild(file);
 

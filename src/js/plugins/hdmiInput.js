@@ -123,7 +123,7 @@ class HdmiInput extends Plugin {
         try {
           this.stopHdmiInput().then(response => {
             if (response && response.success) {
-              this, (this.streaming = false);
+              this.streaming = false;
               alert('Successfully stopped hdmi input streaming');
             } else {
               alert('Failed to stop hdmi input streaming');

@@ -123,10 +123,15 @@ class Warehouse extends Plugin {
   }
 
   internalReset() {
+    const passPhrase = window.prompt('Enter passphrase for internal reset');
+    if (passPhrase === null) {
+      return;
+    }
+
     const _rpc = {
       plugin: this.callsign,
       method: 'internalReset',
-      params: { passPhrase: 'FOR TEST PURPOSES ONLY' },
+      params: { passPhrase },
     };
 
     return this.api.req(null, _rpc).then(result => {

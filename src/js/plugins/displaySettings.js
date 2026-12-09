@@ -937,7 +937,7 @@ class DisplaySettings extends Plugin {
         break;
       case 'port':
         var port = ['on', 'off'];
-        for (var j = 0; j < cgms.length; j++) {
+        for (var j = 0; j < port.length; j++) {
           var option = document.createElement('option');
           option.text = port[j];
           option.value = port[j];
@@ -1044,7 +1044,7 @@ class DisplaySettings extends Plugin {
   updateStandBy() {
     if (this.select_port_standby.value != '') {
       this.setVideoPortStatusInStandby(this.select_port_standby.value, this.standby_mode.checked).then(response => {
-        if (response.success && response != null) {
+        if (response != null && response.success) {
           if (this.standby_mode.checked == true) {
             var notifyMsg = 'enabled';
           } else {
@@ -1156,7 +1156,7 @@ class DisplaySettings extends Plugin {
   updateLevel() {
     if (this.audioPort_level.value != '') {
       this.getVolumeLevel(this.audioPort_level.value).then(response => {
-        if (response.success && response != null) {
+        if (response != null && response.success) {
           this.level.value = response.volumeLevel;
         } else {
           this.level.value = '';
@@ -1173,7 +1173,7 @@ class DisplaySettings extends Plugin {
     ) {
       try {
         this.setVolumeLevel(this.audioPort_level.value, this.level.value).then(response => {
-          if (response.success && response != null) {
+          if (response != null && response.success) {
             this.showNotification('notification_volumeLevel', 'Successfully set volume level');
             this.updateLevel();
           } else {
@@ -1283,7 +1283,7 @@ class DisplaySettings extends Plugin {
   updateBoost() {
     if (this.audioPort_boost.value != '') {
       this.getSurroundVirtualizer(this.audioPort_boost.value).then(response => {
-        if (response.success && response != null) {
+        if (response != null && response.success) {
           var supportedBoost = [];
           for (var i = 0; i <= 96; i++) {
             supportedBoost.push(i);

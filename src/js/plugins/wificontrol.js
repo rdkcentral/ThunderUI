@@ -334,7 +334,7 @@ class WifiControl extends Plugin {
 
     statusMessage(message) {
         window.clearTimeout(this.statusMessageTimer);
-        this.statusMessages.innerHTML = message;
+        this.statusMessages.textContent = message;
 
         // clear after 5s
         this.statusMessageTimer = setTimeout(this.statusMessage.bind(this), 5000, '');

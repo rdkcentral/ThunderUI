@@ -134,6 +134,9 @@ export default class WpeApi {
     }
 
     getURLStart(protocol, addControllerCallsign) {
+        if (protocol === 'ws' && window.location.protocol === 'https:')
+            protocol = 'wss';
+
         var url = protocol + "://" + this.host[0] + ':' + this.host[1] + '/' + this.prefixForService + '/';
         return url;
     };
