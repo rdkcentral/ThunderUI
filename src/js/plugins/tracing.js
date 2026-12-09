@@ -30,7 +30,7 @@ class TraceControl extends Plugin {
         this.selectedTraceModule    = undefined;
         this.traceModules           = undefined;
         this.uniqueTraceModules     = undefined;
-        this.socketUrl              = `ws://${api.host[0]}:${api.host[1]}/Service/TraceControl`;
+        this.socketUrl              = api.getURLStart('ws') + 'TraceControl';
         this.traceSocket            = undefined;
     }
 
@@ -110,7 +110,7 @@ class TraceControl extends Plugin {
                     if (self.uniqueTraceModules.indexOf(self.traceModules[i].module) === -1) {
                         self.uniqueTraceModules.push(self.traceModules[i].module);
                         var newOptionElement = document.createElement("option");
-                        newOptionElement.innerHTML = self.traceModules[i].module;
+                        newOptionElement.textContent = self.traceModules[i].module;
 
                         if (self.traceModules[i].module === self.selectedTraceModule)
                             newOptionElement.selected = true;
@@ -152,7 +152,7 @@ class TraceControl extends Plugin {
             tracingDiv.appendChild(labelDiv);
 
             var label =  document.createElement("label");
-            label.innerHTML = m.category;
+            label.textContent = m.category;
             label.setAttribute("for", m.category);
             labelDiv.appendChild(label);
 
@@ -189,19 +189,19 @@ class TraceControl extends Plugin {
 
         const tr = document.createElement('tr');
         const time = document.createElement('td');
-        time.innerHTML = `${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`;
+        time.textContent = `${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`;
         tr.appendChild(time);
 
         const file = document.createElement('td');
-        file.innerHTML = `${msg.filename}:${msg.linenumber}`;
+        file.textContent = `${msg.filename}:${msg.linenumber}`;
         tr.appendChild(file);
 
         const category = document.createElement('td');
-        category.innerHTML = msg.category;
+        category.textContent = msg.category;
         tr.appendChild(category);
 
         const incomingMsg = document.createElement('td');
-        incomingMsg.innerHTML = msg.message;
+        incomingMsg.textContent = msg.message;
         tr.appendChild(incomingMsg);
 
 

@@ -134,6 +134,9 @@ export default class WpeApi {
     }
 
     getURLStart(protocol, addControllerCallsign) {
+        if (protocol === 'ws' && window.location.protocol === 'https:')
+            protocol = 'wss';
+
         var url = protocol + "://" + this.host[0] + ':' + this.host[1] + '/' + this.prefixForService + '/';
         return url;
     };
@@ -146,7 +149,10 @@ export default class WpeApi {
                 // Apply active prefix to plugin name unless skipPrefix is set
                 // skipPrefix is used for infrastructure calls with absolute paths
                 const prefixedPlugin = options.skipPrefix ? jsonrpc.plugin : this.getPrefixedPlugin(jsonrpc.plugin);
-                console.debug(`<JSON> ${prefixedPlugin}.1.${jsonrpc.method}`, jsonrpc.params ? jsonrpc.params : '');
+                const logParams = jsonrpc.params && Object.prototype.hasOwnProperty.call(jsonrpc.params, 'passPhrase')
+                    ? { ...jsonrpc.params, passPhrase: '[REDACTED]' }
+                    : jsonrpc.params;
+                console.debug(`<JSON> ${prefixedPlugin}.1.${jsonrpc.method}`, logParams ? logParams : '');
                 this.t.call(prefixedPlugin, jsonrpc.method, jsonrpc.params)
                 .then( result => {
                     resolve(result);

@@ -140,12 +140,12 @@ class Footer {
             i = 0;
 
         if (this.paused === false) {
-            for(i; i < elements.length; i++) {
+            for (i = 0; i < elements.length; i++) {
                 elements[i].style.display = 'block';
             }
             this.footer.style.padding = '5px';
         } else {
-            for(i; i < elements.length; i++) {
+            for (i = 0; i < elements.length; i++) {
                 elements[i].style.display = 'none';
             }
             this.footer.style.padding = '0px';
